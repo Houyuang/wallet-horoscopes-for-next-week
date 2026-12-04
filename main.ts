@@ -1,25 +1,27 @@
-// Wallet horoscopes for next week — make.fun entry program.
-// Reads the sibling entry.txt and writes its contents to stdout verbatim.
+// Wallet horoscopes for next week — entry runner (Node 22).
+//
+// This script's only job is to print the contents of entry.txt, which
+// sits in the same directory, exactly as stored. If the file cannot be
+// read, it reports the failure on stderr and exits with code 1.
+// Standard library only; no third-party packages are required.
 
-import { dirname, fromFileUrl, join } from "jsr:@std/path@1";
+import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-/** Resolve the path to entry.txt sitting next to this script. */
-function entryFilePath(): string {
-  const scriptDir = dirname(fromFileUrl(import.meta.url));
-  return join(scriptDir, "entry.txt");
+// Turn this module's own URL into a filesystem path, then point at the
+// sibling entry file.
+const here = dirname(fileURLToPath(import.meta.url));
+const entryPath = join(here, "entry.txt");
+
+let text;
+try {
+  text = await readFile(entryPath, "utf8");
+} catch (err) {
+  const detail = err instanceof Error ? err.message : String(err);
+  console.error(`error: unable to read entry file: ${detail}`);
+  process.exit(1);
 }
 
-/** Load the entry text, or report the problem and exit non-zero. */
-async function loadEntry(): Promise<string> {
-  const path = entryFilePath();
-  try {
-    return await Deno.readTextFile(path);
-  } catch (err) {
-    const reason = err instanceof Error ? err.message : String(err);
-    console.error(`error: could not read entry file (${reason})`);
-    Deno.exit(1);
-  }
-}
-
-const entryText = await loadEntry();
-await Deno.stdout.write(new TextEncoder().encode(entryText));
+// Write the text out untouched so stdout matches entry.txt byte for byte.
+process.stdout.write(text);

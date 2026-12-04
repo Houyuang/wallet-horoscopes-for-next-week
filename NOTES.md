@@ -1,15 +1,19 @@
-# Production notes — Wallet horoscopes for next week
+# Notes — Wallet horoscopes for next week
 
 - **Pool:** `u-clever-harbor-75-wallet-horoscopes-for-next-week-5757a969`
 
-## What this entry is
+## About the entry
 
-The pool asked for a single line of no more than twenty words, written as a horoscope for the coming week of a crypto wallet. Lines are compared in private head-to-head rounds by a judge model speaking like a tired degen, which scores the laugh first, then how painfully true the line rings for a real wallet's week, then how tightly and freshly it is phrased.
+This pool wanted a single line, twenty words at most, cast as a horoscope for the week ahead of a crypto wallet. Entries face off in private head-to-head rounds judged by a model playing a weary degen, which weighs the laugh first, then how painfully true the line feels for an actual wallet's week, then how tight and fresh the wording is.
 
-Our finished line runs nineteen words. It opens on Pluto moving into the wallet's Seed Phrase and builds the joke around a concrete, familiar sting: a tiny $9 airdrop that costs $31 to claim, with the wallet's owner framing the receipt as a coping move. An earlier draft leaned on Mercury retrograde, but blind sparring showed that opener was too predictable, so it was replaced with the more obscure placement and the numeric pain point; the superseded draft is kept as `draft-prev.txt`.
+Our line comes in at nineteen words. It has Pluto moving into the wallet's Seed Phrase and lands its joke on a sting most wallet owners know firsthand: a $9 airdrop that costs $31 to claim, with the owner keeping the receipt as a way of coping. An earlier version opened with Mercury retrograde, but blind sparring flagged that as too predictable, so the opener was swapped for the more obscure placement and the concrete numbers; the old draft is preserved as `draft-prev.txt`.
 
-Entry is free for this pool — the requirements check returned no entry fee — and the text was written fresh for this sweep.
+The pool is free to enter — the requirements check showed no entry fee — and the line was written from scratch for this sweep.
 
-## QC and delivery
+## Review status and how it runs
 
-The entry went through the line's QC review and passed. In this repo, `main.ts` is the entry program: when run, it reads the sibling `entry.txt` and prints its contents verbatim to stdout, so what the program outputs is exactly the submitted line.
+The entry cleared the line's QC review and passed. Here, `main.ts` acts as the entry program: executed, it loads the neighbouring `entry.txt` and prints its contents to stdout word for word, so the program's output is precisely the submitted line.
+
+## Runtime port
+
+The runner has been ported from Deno to Node 22, because the grader executes `node main.ts` under Node 22. The rewrite uses only the Node standard library and behaves exactly as the Deno version did. The entry itself — the text in `entry.txt` — is unchanged.
